@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LocMate LP Monaco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout : ciel plein écran centré (hero) → section blanche structurée par filets → ciel de clôture → pied de page. Un seul accent : le rouge Monaco. */
+  --ink:#0a1430;
+  --ink-2:#44506b;
+  --line:#dfe5ef;
+  --paper:#ffffff;
+  --blue:#1f6bff;
+  --blue-deep:#0b3fd0;
+  --red:#d81e2c;
+  --red-dark:#b51422;
+  --sky-top:#2f76ee;
+  --sky-mid:#86b6f6;
+  --sky-low:#c9dffc;
+  --display:"Bricolage Grotesque","Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;
+  --body:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 28px}
+
+/* ---------- Wordmark ---------- */
+.wordmark{font-family:var(--body);font-weight:800;font-size:24px;letter-spacing:-.03em;text-decoration:none;color:var(--ink);line-height:1}
+.wordmark{display:inline-flex;align-items:center;gap:9px}
+.wordmark img{height:34px;width:auto;display:block}
+.wordmark .mate{font-weight:inherit;color:inherit}
+.wordmark .mate::after{content:"";display:inline-block;width:.27em;height:.27em;margin-left:.08em;border-radius:50%;background:var(--blue-deep)}
+
+/* ---------- Nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:20;transition:background .3s,box-shadow .3s}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:1320px}
+.nav.is-stuck{background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);box-shadow:0 1px 0 var(--line)}
+.btn-ink{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:14.5px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s var(--ease),background .2s}
+.btn-ink:hover{background:#18244a;transform:translateY(-1px)}
+
+/* ---------- Ciel ---------- */
+.sky{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,var(--sky-top) 0%,#5c9af2 26%,var(--sky-mid) 54%,var(--sky-low) 80%,#f1f7ff 100%)}
+.sky .clouds{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.cloud{position:absolute;will-change:transform;transform:translate3d(0,calc(var(--sy,0) * var(--d,0) * 1px),0)}
+.cloud canvas{display:block;width:100%;height:auto;filter:blur(1.2px);animation:drift var(--t,60s) ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(-18px,0,0)}to{transform:translate3d(22px,-6px,0)}}
+.sky::after{content:"";position:absolute;inset:auto 0 0 0;height:110px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff);z-index:-1}
+
+/* ---------- Hero ---------- */
+.hero{padding:150px 0 280px;text-align:center;background:radial-gradient(58% 420px at 80% 0%,rgba(150,196,255,.6),rgba(150,196,255,0) 72%),radial-gradient(46% 380px at 6% 40px,rgba(22,84,214,.5),rgba(22,84,214,0) 72%),linear-gradient(180deg,var(--sky-top) 0%,#5c9af2 26%,var(--sky-mid) 54%,var(--sky-low) 80%,#f1f7ff 100%)}
+.kicker{font-size:14.5px;font-weight:600;letter-spacing:.01em;color:var(--ink);opacity:.82}
+.hero h1{font-family:var(--display);font-weight:650;font-size:clamp(38px,5.7vw,80px);line-height:1.03;letter-spacing:-.04em;margin:18px auto 0;max-width:22ch;text-wrap:balance}
+.mark{position:relative;white-space:nowrap;display:inline-block}
+.mark svg{position:absolute;left:-3%;bottom:-.16em;width:106%;height:.24em;overflow:visible}
+.mark path{fill:none;stroke:var(--red);stroke-width:7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.checks{display:inline-grid;gap:13px;text-align:left;margin:40px auto 0;font-weight:500;font-size:17.5px;line-height:1.4}
+.checks li{display:grid;grid-template-columns:22px 1fr;gap:13px;align-items:start}
+.tick{width:22px;height:22px;margin-top:1px;flex:none}
+.tick path{fill:none;stroke:var(--blue-deep);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+
+/* ---------- Capture e-mail ---------- */
+.capture{margin:44px auto 0;max-width:580px}
+.field{display:flex;gap:6px;padding:6px;background:#fff;border-radius:16px;box-shadow:0 1px 0 rgba(10,20,48,.04),0 18px 40px -14px rgba(13,52,130,.45);border:1px solid rgba(10,20,48,.06);transition:box-shadow .25s}
+.field:focus-within{box-shadow:0 0 0 3px rgba(10,20,48,.14),0 18px 40px -14px rgba(13,52,130,.45)}
+.field input{flex:1;min-width:0;border:0;background:none;padding:0 14px;height:50px;font-size:16.5px;outline:none}
+.field input::placeholder{color:#8490a8}
+.btn-red{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:50px;padding:0 22px;border:0;border-radius:11px;background:var(--red);color:#fff;font-weight:650;font-size:16px;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background .2s,transform .2s var(--ease),box-shadow .2s}
+.btn-red:hover{background:var(--red-dark);transform:translateY(-1px);box-shadow:0 10px 22px -10px rgba(181,20,34,.7)}
+.btn-red:active{transform:translateY(0)}
+.btn-red svg{width:16px;height:16px;transition:transform .25s var(--ease)}
+.btn-red:hover svg{transform:translateX(3px)}
+.hint{margin-top:13px;font-size:13.5px;color:var(--ink);opacity:.74}
+.err{margin-top:10px;font-size:14px;font-weight:600;color:#8f0f1a;min-height:0}
+.err:empty{display:none}
+
+/* Séquence d'ouverture : l'état final est l'état au repos */
+@media (prefers-reduced-motion:no-preference){
+  .rise{animation:rise .9s var(--ease) both;animation-delay:calc(var(--i,0) * 90ms)}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}}
+  .hero .mark path{animation:draw .7s var(--ease) .75s both}
+  @keyframes draw{from{stroke-dashoffset:1}}
+  .hero .tick path{animation:draw .45s var(--ease) both;animation-delay:calc(520ms + var(--i,0) * 90ms)}
+  .pre{opacity:0;transform:translateY(56px)}
+  .pre.line{opacity:1;transform:none}
+  .pre.line::before{transform:scaleX(0)}
+  .rv.line::before{transition:transform 1.2s var(--ease)}
+  .pre .tick path,.pre .mark path{stroke-dashoffset:1}
+  .rv{transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--i,0) * 110ms)}
+  .rv .tick path{transition:stroke-dashoffset .5s var(--ease) calc(250ms + var(--i,0) * 90ms)}
+  .rv .mark path{transition:stroke-dashoffset .7s var(--ease) .35s}
+}
+@media (prefers-reduced-motion:reduce){.cloud canvas{animation:none}html{scroll-behavior:auto}}
+
+/* ---------- Section agence ---------- */
+.agency{padding:44px 0 120px}
+.agency-head{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:end}
+.agency h2,.closing h2{font-family:var(--display);font-weight:650;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+.agency h2 .hl{color:inherit}
+.agency h2{font-size:clamp(32px,3.9vw,50px)}
+.agency-head p{font-size:19px;color:var(--ink-2);max-width:44ch;padding-bottom:8px}
+.proofs{display:grid;grid-template-columns:repeat(3,1fr);margin-top:72px;position:relative}
+.proofs::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:var(--ink);transform-origin:left center}
+.proofs li{padding:30px 32px 6px 0}
+.proofs li+li{padding-left:32px;border-left:1px solid var(--line)}
+.proofs .tick{width:26px;height:26px}
+.proofs h3{font-family:var(--display);font-weight:650;font-size:23px;letter-spacing:-.02em;line-height:1.18;margin-top:18px;text-wrap:balance}
+.proofs p{margin-top:10px;font-size:16px;color:var(--ink-2);max-width:34ch}
+
+/* ---------- Clôture ---------- */
+.closing{text-align:center;padding:130px 0 150px;background:linear-gradient(180deg,#fff 0%,var(--sky-low) 30%,var(--sky-mid) 68%,#5c9af2 100%)}
+.closing::after{display:none}
+.closing h2{font-size:clamp(36px,5.6vw,76px);max-width:18ch;margin:0 auto}
+.closing .sub{margin:22px auto 0;font-size:18.5px;max-width:46ch;font-weight:500;opacity:.86}
+
+/* ---------- Pied de page ---------- */
+footer{background:#fff;border-top:3px solid var(--ink)}
+.foot{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;padding:56px 0 44px}
+.foot .tagline{font-family:var(--display);font-weight:650;font-size:clamp(26px,3vw,36px);letter-spacing:-.03em;line-height:1.08}
+.foot .credo{margin-top:16px;font-size:16px;line-height:1.5;color:var(--ink-2);max-width:42ch}
+.foot .credo b{font-weight:700;color:var(--ink)}
+.foot-right{display:grid;gap:22px;justify-items:end;text-align:right}
+.foot .wordmark{font-size:34px;gap:12px}
+.foot .wordmark img{height:46px}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:flex-end;font-size:14.5px;font-weight:500}
+.foot-links button{background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;transition:text-decoration-color .2s}
+.foot-links button:hover{text-decoration-color:var(--ink)}
+.legal{border-top:1px solid var(--line);padding:22px 0 34px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-size:13px;color:var(--ink-2)}
+.legal p{max-width:70ch}
+
+/* ---------- Dialogues légaux ---------- */
+dialog{border:0;border-radius:16px;padding:0;max-width:min(640px,calc(100vw - 32px));width:100%;color:var(--ink);box-shadow:0 40px 80px -20px rgba(10,20,48,.45)}
+dialog::backdrop{background:rgba(10,20,48,.45)}
+.dlg{padding:34px 36px 30px;max-height:min(80vh,720px);overflow:auto}
+.dlg h2{font-family:var(--display);font-size:28px;letter-spacing:-.03em;line-height:1.1}
+.dlg h3{font-size:15px;margin-top:22px}
+.dlg p{font-size:15px;color:var(--ink-2);margin-top:6px}
+.dlg mark{background:#fff1c9;color:var(--ink);padding:0 4px;border-radius:3px}
+.dlg .close{margin-top:26px}
+
+/* ---------- Parcours de qualification (modale sur ordinateur, plein écran sur téléphone) ---------- */
+html.q-open{overflow:hidden}
+dialog.qual{width:min(660px,calc(100vw - 32px));max-width:none;height:min(680px,calc(100dvh - 48px));max-height:none;border-radius:26px;overflow:hidden;box-shadow:0 50px 120px -30px rgba(10,20,48,.55)}
+dialog.qual::backdrop{background:rgba(10,20,48,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.qual [hidden]{display:none!important}
+.q-shell{display:flex;flex-direction:column;height:100%;background:#fff}
+.q-top{display:flex;align-items:center;justify-content:space-between;padding:22px 28px 0}
+.q-top .wordmark{font-size:21px;gap:8px;pointer-events:none}
+.q-top .wordmark img{height:30px}
+.q-close{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;border:0;border-radius:50%;background:none;cursor:pointer;color:var(--ink-2);transition:background .2s,color .2s}
+.q-close:hover{background:#f1f4fa;color:var(--ink)}
+.q-progress{display:flex;align-items:center;gap:14px;padding:18px 28px 0}
+.q-track{flex:1;height:4px;border-radius:4px;background:#e6ebf4;overflow:hidden}
+.q-track i{display:block;height:100%;width:25%;border-radius:4px;background:var(--blue);transition:width .45s var(--ease)}
+.q-count{font-size:13px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+#q-form{display:flex;flex-direction:column;flex:1;min-height:0}
+.q-body{flex:1;min-height:0;overflow-y:auto;padding:34px 44px 20px;overscroll-behavior:contain}
+.q-step:focus{outline:none}
+.q-step h2{font-family:var(--display);font-weight:650;font-size:34px;letter-spacing:-.035em;line-height:1.08;text-wrap:balance}
+.q-sub{margin-top:10px;font-size:17px;color:var(--ink-2)}
+.q-field{margin-top:30px;display:grid;gap:14px}
+.q-field.two{grid-template-columns:1fr 1fr}
+.q-field label{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
+.q-input{width:100%;height:58px;border:1.5px solid #cfd7e4;border-radius:14px;padding:0 18px;font-size:18px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.q-input::placeholder{color:#8490a8}
+.q-input:hover{border-color:#aab5c8}
+.q-input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(31,107,255,.16)}
+.q-cards{margin-top:28px;display:grid;gap:10px}
+.q-cards.two{grid-template-columns:1fr 1fr}
+.q-card{position:relative;display:block;cursor:pointer}
+.q-card input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.q-card span{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:10px 16px 10px 18px;border:1.5px solid #d5dce8;border-radius:14px;font-size:16.5px;font-weight:600;line-height:1.25;background:#fff;transition:border-color .15s,background .15s,box-shadow .15s,transform .15s var(--ease)}
+.q-card span::after{content:"";flex:none;width:24px;height:24px;border-radius:7px;border:1.5px solid #b4bfd1;background:#fff center/14px no-repeat;transition:background-color .15s,border-color .15s}
+.q-card.radio span::after{border-radius:50%}
+.q-card:hover span{border-color:#9fb0cb}
+.q-card:active span{transform:scale(.985)}
+.q-card input:checked+span{border-color:var(--blue);background:#f2f6ff;box-shadow:inset 0 0 0 1px var(--blue)}
+.q-card input:checked+span::after{border-color:var(--blue);background-color:var(--blue);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 12.5l5 5L19.5 7' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.q-card input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.q-other{margin-top:12px}
+.q-error{margin:0 44px 12px;padding:12px 16px;border-radius:12px;background:#fdecee;color:#8f0f1a;font-size:14.5px;font-weight:600}
+.q-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 28px calc(20px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:#fff}
+.q-back{height:50px;padding:0 14px;margin-left:-6px;border:0;border-radius:11px;background:none;font-weight:600;font-size:16px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#b9c3d6}
+.q-back:hover{background:#f1f4fa}
+.q-next{min-width:170px}
+.q-next:disabled{background:#e3e8f1;color:#8a95ab;cursor:not-allowed;transform:none;box-shadow:none}
+.q-next:disabled svg{transform:none}
+.q-done{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:100%;padding:10px 0 30px}
+.q-done .big{width:76px;height:76px;border-radius:50%;background:#eaf2ff;display:grid;place-items:center}
+.q-done .big svg{width:36px;height:36px}
+.q-done .big path{fill:none;stroke:var(--blue);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}
+.q-done h2{margin-top:26px}
+.q-done p{margin-top:12px;font-size:17px;color:var(--ink-2);max-width:40ch}
+.q-done .btn-ink{margin-top:30px;height:50px;padding:0 24px;font-size:16px}
+@media (prefers-reduced-motion:no-preference){
+  dialog.qual[open]{animation:qopen .28s var(--ease)}
+  dialog.qual[open]::backdrop{animation:qfade .28s ease}
+  @keyframes qopen{from{opacity:0;transform:translateY(14px) scale(.985)}}
+  @keyframes qfade{from{opacity:0}}
+  .q-step.in-next{animation:qnext .32s var(--ease)}
+  .q-step.in-back{animation:qback .32s var(--ease)}
+  @keyframes qnext{from{opacity:0;transform:translateX(26px)}}
+  @keyframes qback{from{opacity:0;transform:translateX(-26px)}}
+  .q-done .big{animation:qpop .5s var(--ease) both}
+  @keyframes qpop{from{opacity:0;transform:scale(.6)}}
+  .q-done .big path{animation:draw .55s var(--ease) .25s both}
+}
+@media (max-width:640px){
+  dialog.qual{width:100vw;height:100dvh;margin:0;border-radius:0}
+  .q-top{padding:14px 20px 0}
+  .q-progress{padding:12px 20px 0}
+  .q-body{padding:26px 20px 16px}
+  .q-step h2{font-size:28px}
+  .q-cards.two,.q-field.two{grid-template-columns:1fr}
+  .q-error{margin:0 20px 10px}
+  .q-foot{padding:12px 20px calc(14px + env(safe-area-inset-bottom,0px))}
+  .q-next{flex:1}
+}
+
+/* ---------- Changement de vue ---------- */
+[data-view]{display:none}
+html[data-show="home"] [data-view="home"],html[data-show="welcome"] [data-view="welcome"]{display:block}
+@media (prefers-reduced-motion:no-preference){
+  .view-in{animation:viewin .7s var(--ease) both}
+  @keyframes viewin{from{opacity:0}}
+  .view-in .panel{animation:panelin .8s var(--ease) .08s both}
+  @keyframes panelin{from{opacity:0;transform:translateY(28px) scale(.985)}}
+  .leaving{animation:leave .32s ease both}
+  @keyframes leave{to{opacity:0;transform:translateY(-10px)}}
+}
+
+@media (max-width:860px){
+  .hero{padding:124px 0 250px}
+  .agency{padding:40px 0 84px}
+  .agency-head{grid-template-columns:1fr;gap:20px}
+  .proofs{grid-template-columns:1fr;margin-top:48px}
+  .proofs li,.proofs li+li{padding:26px 0;border-left:0}
+  .proofs li+li{border-top:1px solid var(--line)}
+  .foot{grid-template-columns:1fr}
+  .foot-right{justify-items:start;text-align:left}
+  .foot-links{justify-content:flex-start}
+  .closing{padding:100px 0 110px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .checks{font-size:16px}
+  .hero{padding-bottom:200px}
+  .field{flex-direction:column;padding:8px}
+  .field input{height:48px}
+  .panel{padding:28px 22px;border-radius:18px;margin-top:18px}
+  .row2,.opts,.opts.three{grid-template-columns:1fr}
+  .nav .btn-ink{display:none}
+  .dlg{padding:26px 22px}
+}
+
+/* ---------- Captures du produit ---------- */
+.shot{margin:64px auto 0;max-width:1104px;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(10,20,48,.08),0 50px 100px -34px rgba(13,52,130,.6)}
+.shot img{display:block;width:100%;height:auto}
+.hero.has-shot{padding-bottom:96px}
+.product{padding:0 0 120px}
+.product h2{font-family:var(--display);font-weight:650;font-size:clamp(28px,3.2vw,40px);letter-spacing:-.03em;line-height:1.08;max-width:40ch;text-wrap:balance}
+.product .lead{margin-top:12px;font-size:18px;color:var(--ink-2);max-width:56ch}
+.product .shot{margin-top:40px;box-shadow:0 0 0 1px rgba(10,20,48,.08),0 40px 90px -40px rgba(13,52,130,.45)}
+@media (max-width:860px){.shot{margin-top:44px;border-radius:12px}.hero.has-shot{padding-bottom:64px}.product{padding-bottom:84px}}
+</style>
+</head>
+<body>
+
+<!-- =================== ACCUEIL =================== -->
+<div data-view="home" id="home">
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="wordmark" href="#top" aria-label="LocMate, accueil"><img src="logo-mark.svg" alt="" width="66" height="65"><span>Loc<b class="mate">Mate</b></span></a>
+      <button type="button" class="btn-ink" id="nav-cta">Être recontacté pour une démo</button>    </div>
+  </header>
+
+  <main>
+    <section class="sky hero has-shot" id="top">
+      <div class="clouds" data-clouds="hero"></div>
+      <div class="wrap">
+        <p class="kicker rise" style="--i:0">Bientôt disponible en Principauté</p>
+        <h1 class="rise" style="--i:1">La gestion locative enfin pensée pour
+          <span class="mark">Monaco.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 13 C 60 5, 130 4, 190 8 S 270 12, 296 7"/></svg></span>
+        </h1>
+
+        <ul class="checks">
+          <li class="rise" style="--i:3"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 12.5l5 5L20 6.5"/></svg>Une comptabilité locative centralisée, mensuelle ou trimestrielle</li>
+          <li class="rise" style="--i:4"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 12.5l5 5L20 6.5"/></svg>Vos indexations de loyer automatisées, de l’indice au nouveau loyer</li>
+          <li class="rise" style="--i:5"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 12.5l5 5L20 6.5"/></svg>Avis d’échéance, appels de fonds et quittances générés sans ressaisie</li>
+          <li class="rise" style="--i:6"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 12.5l5 5L20 6.5"/></svg>Un suivi clair des loyers, impayés et reversements propriétaires</li>
+          <li class="rise" style="--i:7"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 12.5l5 5L20 6.5"/></svg>Vos baux monégasques créés pas à pas, selon chaque régime locatif</li>
+          <li class="rise" style="--i:8"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 12.5l5 5L20 6.5"/></svg>Tous vos biens, propriétaires, baux et locataires au même endroit</li>
+        </ul>
+
+        <form class="capture rise" style="--i:10" data-capture novalidate>
+          <div class="field">
+            <input id="email-hero" type="email" name="email" autocomplete="email" inputmode="email" placeholder="Votre e-mail professionnel" aria-label="Votre e-mail professionnel">
+            <button class="btn-red" type="submit">Être recontacté pour une démo
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <p class="err" role="alert"></p>
+          <p class="hint">Soyez parmi les premières agences à découvrir LocMate. Nous vous recontacterons dès que les démonstrations seront disponibles.</p>
+        </form>
+        <figure class="shot rise" style="--i:12"><img src="produit-carte.jpg" alt="LocMate : la carte de vos biens à Monaco, quartier par quartier" width="2240" height="1400"></figure>
+      </div>
+    </section>
+
+    <section class="agency">
+      <div class="wrap">
+        <div class="agency-head">
+          <h2 class="reveal">Simplifiez votre gestion.<br><span class="hl">Développez votre agence.</span></h2>
+          <p class="reveal" style="--i:2">LocMate simplifie les spécificités de la gestion locative monégasque pour vous libérer du temps pour vos clients et votre activité commerciale.</p>
+        </div>
+        <ul class="proofs reveal line">
+          <li class="reveal" style="--i:1">
+            <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 12.5l5 5L20 6.5"/></svg>
+            <h3>100&nbsp;% pensé pour Monaco</h3>
+            <p>Conçu dès l’origine pour les règles et les usages locatifs de la Principauté.</p>
+          </li>
+          <li class="reveal" style="--i:3">
+            <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 12.5l5 5L20 6.5"/></svg>
+            <h3>Conçu avec vous, pour vous.</h3>
+            <p>Développé aux côtés d’agences immobilières monégasques, à partir de leur quotidien et de leurs besoins.</p>
+          </li>
+          <li class="reveal" style="--i:5">
+            <svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 12.5l5 5L20 6.5"/></svg>
+            <h3>Une expertise comptable monégasque</h3>
+            <p>Une logique comptable développée avec l’appui d’un cabinet d’expertise comptable de la Principauté.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="product">
+      <div class="wrap">
+        <h2 class="reveal">Toute votre gestion financière.<br>Sans le travail manuel qui va avec.</h2>
+        <p class="lead reveal" style="--i:1">De l’encaissement des loyers aux reversements propriétaires, LocMate centralise et automatise vos opérations financières et comptables.</p>
+        <figure class="shot reveal" style="--i:2"><img src="produit-finances.jpg" alt="LocMate : le tableau de bord des finances et de la comptabilité" width="2240" height="2434" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <section class="sky closing">
+      <div class="clouds" data-clouds="closing"></div>
+      <div class="wrap">
+        <h2 class="reveal">Made for Real Estate.<br>Built for
+          <span class="mark">the field.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 12 C 70 4, 140 6, 200 9 S 275 11, 296 6"/></svg></span>
+        </h2>
+        <p class="sub reveal" style="--i:2">Soyez parmi les premières agences monégasques à découvrir LocMate lors d’une démonstration personnalisée.</p>
+        <form class="capture reveal" style="--i:4" data-capture novalidate>
+          <div class="field">
+            <input id="email-closing" type="email" name="email" autocomplete="email" inputmode="email" placeholder="Votre e-mail professionnel" aria-label="Votre e-mail professionnel">
+            <button class="btn-red" type="submit">Être recontacté pour une démo
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <p class="err" role="alert"></p>
+          <p class="hint">Nous vous recontacterons dès que les démonstrations seront disponibles.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div class="reveal">
+          <p class="tagline">Made for people<br>who make moves.</p>
+          <p class="credo">Nous croyons en ceux qui saisissent les possibilités d’aujourd’hui pour construire <b>le métier de demain.</b></p>
+        </div>
+        <div class="foot-right reveal" style="--i:2">
+          <a class="wordmark" href="#top" aria-label="LocMate, haut de page"><img src="logo-mark.svg" alt="" width="66" height="65"><span>Loc<b class="mate">Mate</b></span></a>
+          <div class="foot-links">
+            <button type="button" data-dialog="dlg-legal">Mentions légales</button>
+            <button type="button" data-dialog="dlg-privacy">Politique de confidentialité</button>
+            <button type="button" data-dialog="dlg-unsub">Se désinscrire</button>
+            <button type="button" data-dialog="dlg-contact">Contact</button>
+          </div>
+        </div>
+      </div>
+      <div class="legal">
+        <p>Votre adresse e-mail sert uniquement à vous informer de l’avancement et de la sortie de LocMate. Elle n’est ni cédée ni partagée. Chaque e-mail contient un lien de désinscription.</p>
+        <p>© 2026 LocMate, Monaco</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- =================== PARCOURS DE QUALIFICATION =================== -->
+<dialog id="qual" class="qual" aria-labelledby="q-count">
+  <div class="q-shell">
+    <div class="q-top">
+      <span class="wordmark"><img src="logo-mark.svg" alt="" width="66" height="65"><span>Loc<b class="mate">Mate</b></span></span>
+      <button type="button" class="q-close" id="q-close" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="q-progress"><div class="q-track"><i id="q-bar"></i></div><span class="q-count" id="q-count">Étape 1 sur 4</span></div>
+    <form id="q-form" novalidate>
+      <div class="q-body" id="q-body">
+        <section class="q-step" data-step="email" tabindex="-1" hidden>
+          <h2>Quelle est votre adresse <span style="white-space:nowrap">e-mail</span> professionnelle&nbsp;?</h2>
+          <p class="q-sub">Pour vous recontacter dès que les démonstrations seront disponibles.</p>
+          <div class="q-field"><input class="q-input" id="q-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="Votre e-mail professionnel" aria-label="Votre e-mail professionnel" enterkeyhint="next"></div>
+        </section>
+        <section class="q-step" data-step="1" tabindex="-1" hidden>
+          <h2>Quel est le nom de votre agence&nbsp;?</h2>
+          <p class="q-sub">Faisons connaissance.</p>
+          <div class="q-field"><input class="q-input" id="q-agency" type="text" name="agency" autocomplete="organization" placeholder="Nom de votre agence" aria-label="Nom de votre agence" enterkeyhint="next"></div>
+        </section>
+        <section class="q-step" data-step="2" tabindex="-1" hidden>
+          <h2>Quels outils utilisez-vous pour votre gestion locative&nbsp;?</h2>
+          <p class="q-sub">Plusieurs réponses possibles.</p>
+          <div class="q-cards two">
+            <label class="q-card"><input id="q-tool-0" type="checkbox" name="q-tool" value="LockImmo"><span>LockImmo</span></label><label class="q-card"><input id="q-tool-1" type="checkbox" name="q-tool" value="Enova"><span>Enova</span></label><label class="q-card"><input id="q-tool-2" type="checkbox" name="q-tool" value="Excel"><span>Excel</span></label><label class="q-card"><input id="q-tool-3" type="checkbox" name="q-tool" value="Un outil développé en interne"><span>Un outil développé en interne</span></label><label class="q-card"><input id="q-tool-4" type="checkbox" name="q-tool" value="Autre logiciel"><span>Autre logiciel</span></label><label class="q-card"><input id="q-tool-5" type="checkbox" name="q-tool" value="Aucun logiciel dédié"><span>Aucun logiciel dédié</span></label>
+          </div>
+          <div class="q-other" id="q-other-wrap" hidden><input class="q-input" id="q-other" type="text" name="other" placeholder="Précisez le nom du logiciel" aria-label="Précisez le nom du logiciel" enterkeyhint="next"></div>
+        </section>
+        <section class="q-step" data-step="3" tabindex="-1" hidden>
+          <h2>Combien de biens gérez-vous&nbsp;?</h2>
+          <p class="q-sub">Une estimation suffit.</p>
+          <div class="q-cards">
+            <label class="q-card radio"><input id="q-size-0" type="radio" name="q-size" value="Moins de 50 biens"><span>Moins de 50 biens</span></label><label class="q-card radio"><input id="q-size-1" type="radio" name="q-size" value="50 à 100 biens"><span>50 à 100 biens</span></label><label class="q-card radio"><input id="q-size-2" type="radio" name="q-size" value="101 à 200 biens"><span>101 à 200 biens</span></label><label class="q-card radio"><input id="q-size-3" type="radio" name="q-size" value="201 à 500 biens"><span>201 à 500 biens</span></label><label class="q-card radio"><input id="q-size-4" type="radio" name="q-size" value="Plus de 500 biens"><span>Plus de 500 biens</span></label>
+          </div>
+        </section>
+        <section class="q-step" data-step="4" tabindex="-1" hidden>
+          <h2>À qui aurons-nous le plaisir de présenter LocMate&nbsp;?</h2>
+          <p class="q-sub">Une dernière étape avant de terminer.</p>
+          <div class="q-field two">
+            <div><label for="q-first">Prénom</label><input class="q-input" id="q-first" type="text" name="first" autocomplete="given-name" enterkeyhint="next"></div>
+            <div><label for="q-last">Nom</label><input class="q-input" id="q-last" type="text" name="last" autocomplete="family-name" enterkeyhint="done"></div>
+          </div>
+        </section>
+        <section class="q-step q-done" data-step="done" tabindex="-1" hidden>
+          <div class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 12.5l5 5L20 6.5"/></svg></div>
+          <h2 id="q-done-title">Merci&nbsp;!</h2>
+          <p>Votre demande de démonstration a bien été prise en compte.</p>
+          <p>Nous vous recontacterons dès que les premières démonstrations de LocMate seront disponibles.</p>
+          <button type="button" class="btn-ink" id="q-home">Retour à l’accueil</button>
+        </section>
+      </div>
+      <p class="q-error" id="q-error" role="alert" hidden>L’enregistrement n’a pas abouti. Vérifiez votre connexion puis réessayez&nbsp;: vos réponses sont conservées.</p>
+      <div class="q-foot" id="q-foot">
+        <button type="button" class="q-back" id="q-back">Retour</button>
+        <button type="submit" class="btn-red q-next" id="q-next" disabled><span id="q-next-label">Continuer</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<!-- =================== DIALOGUES =================== -->
+<dialog id="dlg-legal"><div class="dlg">
+  <h2>Mentions légales</h2>
+  <h3>Éditeur du site</h3>
+  <p>LocMate est un projet en cours de création, porté par Ethan Mekies et Maxime Giacoletto, co-fondateurs, à Monaco. Contact&nbsp;: <mark>adresse e-mail de contact</mark>.</p>
+  <h3>Hébergement</h3>
+  <p>Hostinger International Ltd.</p>
+  <h3>Propriété intellectuelle</h3>
+  <p>Le nom LocMate, le site et ses contenus sont la propriété de l’éditeur. Toute reproduction sans accord écrit est interdite.</p>
+  <form method="dialog" class="close"><button class="btn-ink">Fermer</button></form>
+</div></dialog>
+
+<dialog id="dlg-privacy"><div class="dlg">
+  <h2>Politique de confidentialité</h2>
+  <h3>Données collectées</h3>
+  <p>Votre adresse e-mail et, si vous répondez au questionnaire, vos nom, prénom, nom d’agence, outils de gestion utilisés et nombre de biens gérés.</p>
+  <h3>Utilisation</h3>
+  <p>Vous informer de l’avancement et de la sortie de LocMate, et adapter ces informations à votre agence. Vos données ne sont ni vendues ni partagées à des tiers.</p>
+  <h3>Durée de conservation</h3>
+  <p>Jusqu’à votre désinscription, et au plus 3 ans après notre dernier échange.</p>
+  <h3>Vos droits</h3>
+  <p>Vous pouvez accéder à vos données, les corriger ou les faire supprimer en écrivant à <mark>adresse e-mail de contact</mark>, conformément à la législation monégasque sur la protection des données personnelles.</p>
+  <form method="dialog" class="close"><button class="btn-ink">Fermer</button></form>
+</div></dialog>
+
+<dialog id="dlg-unsub"><div class="dlg">
+  <h2>Se désinscrire</h2>
+  <p>Chaque e-mail de LocMate contient un lien de désinscription en bas de message&nbsp;: un clic suffit, sans justification.</p>
+  <p>Vous pouvez aussi nous écrire à <mark>adresse e-mail de contact</mark> pour que nous supprimions vos données.</p>
+  <form method="dialog" class="close"><button class="btn-ink">Fermer</button></form>
+</div></dialog>
+
+<dialog id="dlg-contact"><div class="dlg">
+  <h2>Contact</h2>
+  <p>Une question sur LocMate ou sur le programme pilote&nbsp;? Écrivez-nous à <mark>adresse e-mail de contact</mark>.</p>
+  <form method="dialog" class="close"><button class="btn-ink">Fermer</button></form>
+</div></dialog>
+
+<script>
+(function(){
+  var root=document.documentElement, $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var state={email:''};
+  try{state.email=sessionStorage.getItem('lm-email')||''}catch(e){}
+
+  /* ---------- Lien avec LocMate Prospection ----------
+     Chaque inscription est transmise au moteur de prospection (compteur en direct, fiche de l'agence, remerciement).
+     API : adresse du moteur. En local il tourne sur le port 4600 ; à la mise en ligne, mettre ici son adresse publique. */
+  var API=(location.hostname==='localhost'||location.hostname==='127.0.0.1')?'http://localhost:4600':'';
+  var ref='';try{ref=new URLSearchParams(location.search).get('c')||'';state.lead=sessionStorage.getItem('lm-lead')||''}catch(e){}
+  var leadQueue=Promise.resolve();
+  function post(data){
+    /* Sans moteur relié (aperçu), rien n'est enregistré : le parcours reste consultable. */
+    if(!API||!window.fetch)return Promise.resolve({ok:true,preview:true});
+    data.c=ref;data.id=state.lead||'';
+    return fetch(API+'/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||!j||j.error)throw new Error((j&&j.error)||'save');return j})})
+      .then(function(j){if(j.id){state.lead=j.id;try{sessionStorage.setItem('lm-lead',j.id)}catch(e){}}return j});
+  }
+  /* Les envois se suivent un par un : l'identifiant de la fiche reçu au premier sert aux suivants. */
+  function sendLead(data){var p=leadQueue.then(function(){return post(data)});leadQueue=p.catch(function(){});return p}
+
+  /* ---------- Nuages (canvas, graine fixe) ---------- */
+  function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  function drawCloud(cv,W,H,seed,shade){
+    var r=rng(seed), s=Math.min(window.devicePixelRatio||1,2), ctx=cv.getContext('2d');
+    cv.width=W*s; cv.height=H*s; ctx.scale(s,s);
+    var puffs=[], lobes=3+Math.floor(r()*3), i, j;
+    for(i=0;i<lobes;i++){
+      var lx=W*(0.24+0.52*(i+r()*0.7)/lobes), lr=H*(0.2+r()*0.15), ly=H*0.66-lr*(0.35+r()*0.5);
+      puffs.push({x:lx,y:ly,r:lr});
+      for(j=0;j<16;j++){
+        var a=Math.PI*(0.9+r()*1.2), d=lr*(0.5+r()*0.55), pr=lr*(0.22+r()*0.36);
+        puffs.push({x:lx+Math.cos(a)*d*1.3,y:ly+Math.sin(a)*d*0.8,r:pr});
+      }
+    }
+    for(i=0;i<14;i++) puffs.push({x:W*(0.16+0.68*r()),y:H*(0.66+r()*0.06),r:H*(0.09+r()*0.09)});
+    for(i=0;i<22;i++) puffs.push({x:W*(0.08+0.84*r()),y:H*(0.5+r()*0.22),r:H*(0.035+r()*0.05)});
+    puffs=puffs.filter(function(p){return p.x-p.r>2&&p.x+p.r<W-2&&p.y-p.r>2&&p.y+p.r<H-2});
+    puffs.sort(function(a,b){return b.r-a.r});
+    puffs.forEach(function(p){
+      var g=ctx.createRadialGradient(p.x,p.y,p.r*0.05,p.x,p.y,p.r);
+      g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(0.62,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.2832);ctx.fill();
+    });
+    if(shade){
+      ctx.globalCompositeOperation='source-atop';
+      puffs.forEach(function(p){
+        if(p.r<H*0.07)return;
+        var sx=p.x+p.r*0.3, sy=p.y+p.r*0.55, g=ctx.createRadialGradient(sx,sy,0,sx,sy,p.r*1.05);
+        g.addColorStop(0,'rgba(128,170,234,'+(shade*0.5)+')');g.addColorStop(1,'rgba(128,170,234,0)');
+        ctx.fillStyle=g;ctx.fillRect(sx-p.r*1.1,sy-p.r*1.1,p.r*2.2,p.r*2.2);
+        var hx=p.x-p.r*0.25, hy=p.y-p.r*0.4; g=ctx.createRadialGradient(hx,hy,0,hx,hy,p.r*0.8);
+        g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(255,255,255,0)');
+        ctx.fillStyle=g;ctx.fillRect(hx-p.r,hy-p.r,p.r*2,p.r*2);
+      });
+      var u=ctx.createLinearGradient(0,H*0.4,0,H*0.8);
+      u.addColorStop(0,'rgba(120,168,236,0)');u.addColorStop(1,'rgba(120,168,236,'+shade+')');
+      ctx.fillStyle=u;ctx.fillRect(0,0,W,H);
+    }
+  }
+  /* [gauche %, bas px, largeur px, graine, profondeur parallaxe, ombrage, durée s] */
+  var SKIES={
+    /* 8e valeur = placement téléphone : [gauche %, bas en part de la hauteur, largeur px] */
+    hero:[[-9,150,520,3,-.07,.34,70,[-32,.31,300]],[57,110,780,11,-.11,.36,90,[42,.25,400]],[23,250,210,5,-.04,.28,55,[14,.2,170]],[37,60,320,8,-.14,.3,65,[30,.1,230]],[85,400,190,21,-.03,.26,60,[74,.84,112]],[2,520,150,14,-.02,.24,50,[-10,.72,116]],
+          [-12,-110,760,31,-.02,0,80],[26,-140,860,37,-.02,0,95],[68,-115,780,41,-.02,0,85],
+          /* Nuages du haut : 9e valeur = distance au haut en px (au lieu du bas) */
+          [-5,0,300,103,.03,.3,65,[0,0,0],150],[80,0,360,107,.05,.32,80,[68,.935,110],200],[64,0,150,111,.02,.24,55,[0,0,0],92],
+          [11,0,170,115,.03,.26,60,[0,0,0],410],[87,0,230,119,.04,.28,70,[0,0,0],520],[-7,0,400,123,.06,.32,85,[0,0,0],600]],
+    closing:[[-10,40,560,52,.06,.34,75],[62,-10,720,57,.09,.36,90],[30,-60,420,61,.04,.3,60],[84,300,170,66,.02,.24,55],[4,330,180,71,.02,.24,65]],
+    welcome:[[-8,60,560,83,0,.34,80],[60,20,740,87,0,.36,95],[80,420,200,91,0,.26,60],[1,460,170,95,0,.24,55],[30,-40,380,99,0,.3,70]]
+  };
+  function k(){return Math.max(.5,Math.min(1.15,innerWidth/1440))}
+  $$('[data-clouds]').forEach(function(box){
+    (SKIES[box.dataset.clouds]||[]).forEach(function(c){
+      var el=document.createElement('div'), cv=document.createElement('canvas');
+      el.className='cloud';el.dataset.w=c[2];el.dataset.b=c[1];el.dataset.l=c[0];if(c[7])el.dataset.m=c[7].join(',');if(c[8]!=null)el.dataset.t=c[8];
+el.style.setProperty('--d',c[4]);el.style.setProperty('--t',c[6]+'s');
+      drawCloud(cv,Math.round(c[2]),Math.round(c[2]*0.46),c[3],c[5]);
+      el.appendChild(cv);box.appendChild(el);
+    });
+  });
+  function sizeClouds(){var f=k(), mob=innerWidth<=640;$$('.cloud').forEach(function(el){
+    var m=mob&&el.dataset.m?el.dataset.m.split(','):null;
+    el.style.left=(m?m[0]:el.dataset.l)+'%';
+    el.style.width=(m?m[2]:el.dataset.w*f)+'px';
+    if(!m&&el.dataset.t!=null){el.style.bottom='auto';el.style.top=el.dataset.t*Math.sqrt(f)+'px';return}
+    el.style.top='auto';
+    el.style.bottom=m?(m[1]*100)+'%':el.dataset.b*(el.dataset.b<0?f:Math.sqrt(f))+'px';
+  })}
+  sizeClouds();addEventListener('resize',sizeClouds);
+
+  /* ---------- Défilement : nav + parallaxe ---------- */
+  var nav=$('#nav'), skies=$$('.sky'), tick=false;
+  function onScroll(){
+    nav.classList.toggle('is-stuck',scrollY>24);
+    if(!reduce) skies.forEach(function(s){var b=s.getBoundingClientRect();if(b.bottom>0&&b.top<innerHeight)s.style.setProperty('--sy',Math.round(-b.top))});
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-8)$$('.pre').forEach(function(el){el.classList.remove('pre')});
+    tick=false;
+  }
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+
+  /* ---------- Apparitions au défilement (uniquement sous la ligne de flottaison) ---------- */
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}})},{threshold:0.25});
+    $$('.reveal').forEach(function(el){el.classList.add('pre');void el.offsetWidth;el.classList.add('rv');io.observe(el)});
+  }
+
+  /* ---------- Vues ---------- */
+  var ok=function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)};
+  function show(view,animate){
+    root.dataset.show=view;
+    var el=$('#'+view);
+    if(animate){el.classList.remove('view-in');void el.offsetWidth;el.classList.add('view-in')}
+    scrollTo(0,0);onScroll();
+  }
+  show('home',false);
+
+  $$('[data-capture]').forEach(function(f){
+    var input=$('input',f), err=$('.err',f);
+    input.addEventListener('input',function(){err.textContent=''});
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var v=input.value.trim();
+      if(!ok(v)){err.textContent=v?'Cette adresse ne semble pas valide. Exemple : prenom@agence.mc':'Saisissez votre e-mail pour être recontacté.';input.focus();return}
+      if(v!==state.email){state.lead='';try{sessionStorage.removeItem('lm-lead')}catch(x){}resetQ()}
+      state.email=v;try{sessionStorage.setItem('lm-email',v)}catch(x){}
+      sendLead({email:v,stage:'email'}).catch(function(){});
+      if(Q&&Q.step==='email')Q.step=1;
+      openQ();
+    });
+  });
+
+  $$('[data-home]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();location.hash='top'})});
+  $$('[data-focus]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:reduce?'auto':'smooth'});setTimeout(function(){$('#'+a.dataset.focus).focus({preventScroll:true})},reduce?0:450)})});
+  $$('.wordmark[href="#top"]:not([data-home])').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();scrollTo({top:0,behavior:reduce?'auto':'smooth'})})});
+
+  /* ---------- Parcours de qualification ---------- */
+  var qd=$('#qual'), qform=$('#q-form'), qnext=$('#q-next'), qlabel=$('#q-next-label'), qback=$('#q-back'), qerr=$('#q-error'), busy=false, Q;
+  var OTHER='Autre logiciel', NONE='Aucun logiciel dédié', DEDICATED=['LockImmo','Enova','Un outil développé en interne',OTHER];
+  function resetQ(){
+    Q={step:1,agency:'',tools:[],other:'',size:'',first:'',last:'',done:false};
+    if(qform)qform.reset();
+  }
+  function readQ(){
+    Q.agency=$('#q-agency').value.trim();
+    Q.tools=$$('input[name=q-tool]:checked',qform).map(function(i){return i.value});
+    Q.other=Q.tools.indexOf(OTHER)>-1?$('#q-other').value.trim():'';
+    var s=$('input[name=q-size]:checked',qform);Q.size=s?s.value:'';
+    Q.first=$('#q-first').value.trim();Q.last=$('#q-last').value.trim();
+  }
+  function validQ(){
+    readQ();
+    if(Q.step==='email')return ok($('#q-email').value.trim());
+    if(Q.step===1)return !!Q.agency;
+    if(Q.step===2)return Q.tools.length>0&&(Q.tools.indexOf(OTHER)<0||!!Q.other);
+    if(Q.step===3)return !!Q.size;
+    return !!Q.first&&!!Q.last;
+  }
+  function syncQ(){
+    $('#q-other-wrap').hidden=!$$('input[name=q-tool]:checked',qform).some(function(i){return i.value===OTHER});
+    qnext.disabled=busy||!validQ();
+  }
+  function payload(stage){return {email:state.email,agency:Q.agency,tool:Q.tools.join(' + '),which:Q.other,lots:Q.size,first:Q.first,last:Q.last,stage:stage}}
+  function goQ(n,dir){
+    var done=n==='done', cur;
+    Q.step=n;
+    $$('.q-step',qd).forEach(function(s){
+      var on=s.dataset.step===String(n);s.hidden=!on;
+      if(on){cur=s;s.classList.remove('in-next','in-back');void s.offsetWidth;s.classList.add(dir<0?'in-back':'in-next')}
+    });
+    var mail=n==='email';
+    $('#q-bar').style.width=(done?100:mail?6:n*25)+'%';
+    $('#q-count').textContent=done?'Demande envoyée':mail?'Pour commencer':'Étape '+n+' sur 4';
+    qback.style.visibility=!done&&n>1?'visible':'hidden';
+    $('#q-foot').hidden=done;qerr.hidden=true;
+    qlabel.textContent=n===4?'Valider ma demande':'Continuer';
+    $('#q-body').scrollTop=0;
+    if(!done)syncQ();
+    var f=mail?$('#q-email'):n===1?$('#q-agency'):n===4?$('#q-first'):done?$('#q-home'):cur;
+    setTimeout(function(){if(f&&qd.open)f.focus({preventScroll:true})},reduce?0:120);
+  }
+  function openQ(){
+    if(!Q||Q.done)resetQ();
+    root.classList.add('q-open');
+    if(!qd.open){if(qd.showModal)qd.showModal();else qd.setAttribute('open','')}
+    goQ(Q.step,1);
+  }
+  /* Bouton de la barre du haut : e-mail déjà saisi dans la page → suite directe ; parcours entamé → reprise ; sinon, écran e-mail */
+  $('#nav-cta').addEventListener('click',function(){
+    var hero=$('#email-hero');
+    if(ok(hero.value.trim())){hero.form.requestSubmit?hero.form.requestSubmit():hero.form.dispatchEvent(new Event('submit',{cancelable:true}));return}
+    if(state.email&&Q&&!Q.done&&Q.step!=='email'&&(Q.step>1||$('#q-agency').value.trim())){openQ();return}
+    if(!Q||Q.done)resetQ();
+    Q.step='email';openQ();
+  });
+  function closeQ(){if(qd.open){if(qd.close)qd.close();else qd.removeAttribute('open')}root.classList.remove('q-open')}
+  resetQ();
+  qd.addEventListener('close',function(){root.classList.remove('q-open')});
+  $('#q-close').addEventListener('click',closeQ);
+  $('#q-home').addEventListener('click',function(){closeQ();resetQ();scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+  qback.addEventListener('click',function(){if(!busy&&Q.step>1)goQ(Q.step-1,-1)});
+  qform.addEventListener('input',syncQ);
+  $$('input[name=q-tool]',qform).forEach(function(box){box.addEventListener('change',function(){
+    if(box.checked){
+      /* « Aucun logiciel dédié » exclut les logiciels dédiés, mais reste compatible avec Excel */
+      $$('input[name=q-tool]',qform).forEach(function(o){
+        if(box.value===NONE&&DEDICATED.indexOf(o.value)>-1)o.checked=false;
+        if(DEDICATED.indexOf(box.value)>-1&&o.value===NONE)o.checked=false;
+      });
+    }
+    syncQ();
+    if(box.value===OTHER&&box.checked)$('#q-other').focus();
+  })});
+  qform.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(busy||!validQ())return;
+    if(Q.step==='email'){
+      /* Même traitement que les formulaires de la page : l'e-mail est enregistré avant la suite */
+      var v=$('#q-email').value.trim();
+      if(v!==state.email){state.lead='';try{sessionStorage.removeItem('lm-lead')}catch(x){}resetQ()}
+      state.email=v;try{sessionStorage.setItem('lm-email',v)}catch(x){}
+      sendLead({email:v,stage:'email'}).catch(function(){});
+      goQ(1,1);return;
+    }
+    if(Q.step<4){
+      /* Enregistrement progressif : chaque étape validée complète la même fiche */
+      sendLead(payload('en_cours')).catch(function(){});
+      goQ(Q.step+1,1);return;
+    }
+    busy=true;qerr.hidden=true;qlabel.textContent='Envoi…';syncQ();
+    sendLead(payload('terminee')).then(function(){
+      busy=false;Q.done=true;
+      $('#q-done-title').textContent='Merci '+Q.first+' !';
+      goQ('done',1);
+    }).catch(function(){
+      busy=false;qerr.hidden=false;qlabel.textContent='Réessayer';syncQ();
+    });
+  });
+
+  /* ---------- Dialogues ---------- */
+  $$('[data-dialog]').forEach(function(b){b.addEventListener('click',function(){var d=$('#'+b.dataset.dialog);if(d.showModal)d.showModal();else d.setAttribute('open','')})});
+  $$('dialog:not(.qual)').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d)d.close()})});
+})();
+</script>
+</body>
+</html>
