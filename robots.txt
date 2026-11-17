@@ -1,0 +1,4 @@
+# Tous les moteurs de recherche peuvent parcourir le site.
+# Ajouter ici la ligne « Sitemap: https://…/sitemap.xml » quand le nom de domaine sera en place.
+User-agent: *
+Allow: /

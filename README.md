@@ -9,6 +9,8 @@ Page d'attente de LocMate (gestion locative pour les agences immobilières de Mo
 | `index.html` | Toute la page : structure, styles et scripts, sans dépendance à installer |
 | `logo-mark.svg` | Symbole du logo |
 | `produit-carte.jpg`, `produit-finances.jpg` | Captures du produit affichées dans la page |
+| `og-image.jpg` | Image affichée quand le lien est partagé (1200 × 630) |
+| `robots.txt` | Consignes pour les moteurs de recherche |
 
 Les polices (Bricolage Grotesque, Plus Jakarta Sans) sont chargées depuis Google Fonts.
 
@@ -57,6 +59,10 @@ Réponse attendue : `{"ok": true, "id": "…"}` avec un statut 200, ou `{"error"
 - Renseigner l'adresse e-mail de contact : quatre emplacements marqués `<mark>adresse e-mail de contact</mark>` dans les fenêtres légales en bas de `index.html`.
 - Brancher `API` sur un service d'enregistrement des inscriptions.
 - Nom de domaine et certificat HTTPS.
+- Référencement, une fois le domaine en place :
+  - dans `index.html`, ajouter `<link rel="canonical" href="https://DOMAINE/">` et `<meta property="og:url" content="https://DOMAINE/">`, et remplacer `og-image.jpg` par son adresse complète dans `og:image` et `twitter:image` ;
+  - dans `robots.txt`, ajouter la ligne `Sitemap:` et créer `sitemap.xml` ;
+  - sur le serveur, retirer la ligne `X-Robots-Tag "noindex, nofollow"` de `/etc/nginx/sites-available/locmate` : elle empêche volontairement l'indexation tant que le site n'est joignable que par son adresse IP.
 
 ## Hébergement
 
