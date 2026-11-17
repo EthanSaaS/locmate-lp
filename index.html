@@ -48,7 +48,7 @@ button,input{font:inherit;color:inherit}
 /* ---------- Nav ---------- */
 .nav{position:fixed;inset:0 0 auto 0;z-index:20;transition:background .3s,box-shadow .3s}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:1320px}
-.nav.is-stuck{background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);box-shadow:0 1px 0 var(--line)}
+.nav.is-stuck{background:rgba(255,255,255,.96);box-shadow:0 1px 0 var(--line)}
 .btn-ink{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:14.5px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s var(--ease),background .2s}
 .btn-ink:hover{background:#18244a;transform:translateY(-1px)}
 
@@ -56,7 +56,9 @@ button,input{font:inherit;color:inherit}
 .sky{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,var(--sky-top) 0%,#5c9af2 26%,var(--sky-mid) 54%,var(--sky-low) 80%,#f1f7ff 100%)}
 .sky .clouds{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .cloud{position:absolute;will-change:transform;transform:translate3d(0,calc(var(--sy,0) * var(--d,0) * 1px),0)}
-.cloud canvas{display:block;width:100%;height:auto;filter:blur(1.2px);animation:drift var(--t,60s) ease-in-out infinite alternate}
+.cloud canvas{display:block;width:100%;height:auto;animation:drift var(--t,60s) ease-in-out infinite alternate}
+.cloud canvas.soft{filter:blur(1.2px)}
+.sky.paused .cloud canvas{animation-play-state:paused}
 @keyframes drift{from{transform:translate3d(-18px,0,0)}to{transform:translate3d(22px,-6px,0)}}
 .sky::after{content:"";position:absolute;inset:auto 0 0 0;height:110px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff);z-index:-1}
 
@@ -560,6 +562,13 @@ html[data-show="home"] [data-view="home"],html[data-show="welcome"] [data-view="
       u.addColorStop(0,'rgba(120,168,236,0)');u.addColorStop(1,'rgba(120,168,236,'+shade+')');
       ctx.fillStyle=u;ctx.fillRect(0,0,W,H);
     }
+    /* Le léger flou est intégré une fois pour toutes dans l'image : le navigateur n'a plus à le recalculer pendant l'animation.
+       Si le navigateur ne sait pas le faire, on retombe sur le flou CSS (classe « soft »), rendu identique. */
+    if('filter' in ctx){
+      var tmp=document.createElement('canvas');tmp.width=cv.width;tmp.height=cv.height;tmp.getContext('2d').drawImage(cv,0,0);
+      ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='copy';ctx.filter='blur('+(1.2*s/k()).toFixed(2)+'px)';
+      ctx.drawImage(tmp,0,0);ctx.filter='none';ctx.globalCompositeOperation='source-over';
+    }else cv.classList.add('soft');
   }
   /* [gauche %, bas px, largeur px, graine, profondeur parallaxe, ombrage, durée s] */
   var SKIES={
@@ -578,12 +587,20 @@ html[data-show="home"] [data-view="home"],html[data-show="welcome"] [data-view="
       var el=document.createElement('div'), cv=document.createElement('canvas');
       el.className='cloud';el.dataset.w=c[2];el.dataset.b=c[1];el.dataset.l=c[0];if(c[7])el.dataset.m=c[7].join(',');if(c[8]!=null)el.dataset.t=c[8];
 el.style.setProperty('--d',c[4]);el.style.setProperty('--t',c[6]+'s');
-      drawCloud(cv,Math.round(c[2]),Math.round(c[2]*0.46),c[3],c[5]);
+      /* Le dessin est différé : un nuage n'est dessiné que s'il est affiché, ceux du hero d'abord */
+      el._draw=function(){if(el._drawn)return;el._drawn=true;drawCloud(cv,Math.round(c[2]),Math.round(c[2]*0.46),c[3],c[5])};
+      el._first=box.dataset.clouds==='hero';
       el.appendChild(cv);box.appendChild(el);
     });
   });
+  var later=[], laterTimer;
+  function drawLater(){var el=later.shift();if(el){el._draw();laterTimer=setTimeout(drawLater,40)}else laterTimer=0}
   function sizeClouds(){var f=k(), mob=innerWidth<=640;$$('.cloud').forEach(function(el){
     var m=mob&&el.dataset.m?el.dataset.m.split(','):null;
+    /* Nuage absent sur téléphone : ni dessiné ni animé */
+    if(m&&+m[2]===0){el.style.display='none';return}
+    el.style.display='';
+    if(!el._drawn){if(el._first)el._draw();else if(later.indexOf(el)<0){later.push(el);if(!laterTimer)laterTimer=setTimeout(drawLater,300)}}
     el.style.left=(m?m[0]:el.dataset.l)+'%';
     el.style.width=(m?m[2]:el.dataset.w*f)+'px';
     if(!m&&el.dataset.t!=null){el.style.bottom='auto';el.style.top=el.dataset.t*Math.sqrt(f)+'px';return}
@@ -591,6 +608,11 @@ el.style.setProperty('--d',c[4]);el.style.setProperty('--t',c[6]+'s');
     el.style.bottom=m?(m[1]*100)+'%':el.dataset.b*(el.dataset.b<0?f:Math.sqrt(f))+'px';
   })}
   sizeClouds();addEventListener('resize',sizeClouds);
+  /* Un ciel hors écran ne s'anime plus : ses nuages reprennent là où ils en étaient quand il revient */
+  if('IntersectionObserver' in window){
+    var skyIO=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('paused',!e.isIntersecting)})},{rootMargin:'120px 0px'});
+    $$('.sky').forEach(function(s){skyIO.observe(s)});
+  }
 
   /* ---------- Défilement : nav + parallaxe ---------- */
   var nav=$('#nav'), skies=$$('.sky'), tick=false;
