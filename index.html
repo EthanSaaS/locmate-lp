@@ -121,7 +121,7 @@ button,input{font:inherit;color:inherit}
 .tick path{fill:none;stroke:var(--blue-deep);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
 
 /* ---------- Capture e-mail ---------- */
-.capture{margin:44px auto 0;max-width:580px}
+.capture{margin:44px auto 0;max-width:660px}
 .field{display:flex;gap:6px;padding:6px;background:#fff;border-radius:16px;box-shadow:0 1px 0 rgba(10,20,48,.04),0 18px 40px -14px rgba(13,52,130,.45);border:1px solid rgba(10,20,48,.06);transition:box-shadow .25s}
 .field:focus-within{box-shadow:0 0 0 3px rgba(10,20,48,.14),0 18px 40px -14px rgba(13,52,130,.45)}
 .field input{flex:1;min-width:0;border:0;background:none;padding:0 14px;height:50px;font-size:16.5px;outline:none}
@@ -129,7 +129,7 @@ button,input{font:inherit;color:inherit}
 .btn-red{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:50px;padding:0 22px;border:0;border-radius:11px;background:var(--red);color:#fff;font-weight:650;font-size:16px;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background .2s,transform .2s var(--ease),box-shadow .2s}
 .btn-red:hover{background:var(--red-dark);transform:translateY(-1px);box-shadow:0 10px 22px -10px rgba(181,20,34,.7)}
 .btn-red:active{transform:translateY(0)}
-.btn-red svg{width:16px;height:16px;transition:transform .25s var(--ease)}
+.btn-red svg{flex:none;width:16px;height:16px;transition:transform .25s var(--ease)}
 .btn-red:hover svg{transform:translateX(3px)}
 .hint{margin-top:13px;font-size:13.5px;color:var(--ink);opacity:.74}
 .err{margin-top:10px;font-size:14px;font-weight:600;color:#8f0f1a;min-height:0}
@@ -172,7 +172,7 @@ button,input{font:inherit;color:inherit}
 .closing{text-align:center;padding:130px 0 150px;background:linear-gradient(180deg,#fff 0%,var(--sky-low) 30%,var(--sky-mid) 68%,#5c9af2 100%)}
 .closing::after{display:none}
 .closing h2{font-size:clamp(36px,5.6vw,76px);max-width:18ch;margin:0 auto}
-.closing .sub{margin:22px auto 0;font-size:18.5px;max-width:46ch;font-weight:500;opacity:.86}
+.closing .sub{margin:22px auto 0;font-size:18.5px;max-width:54ch;text-wrap:balance;font-weight:500;opacity:.86}
 
 /* ---------- Pied de page ---------- */
 footer{background:#fff;border-top:3px solid var(--ink)}
@@ -309,6 +309,7 @@ html[data-show="home"] [data-view="home"],html[data-show="welcome"] [data-view="
   .hero{padding-bottom:200px}
   .field{flex-direction:column;padding:8px}
   .field input{height:48px}
+  .field .btn-red{padding:0 8px;gap:6px;font-size:min(15.5px,3.85vw)}
   .panel{padding:28px 22px;border-radius:18px;margin-top:18px}
   .row2,.opts,.opts.three{grid-template-columns:1fr}
   .nav .btn-ink{display:none}
@@ -333,7 +334,7 @@ html[data-show="home"] [data-view="home"],html[data-show="welcome"] [data-view="
   <header class="nav" id="nav">
     <div class="wrap">
       <a class="wordmark" href="#top" aria-label="LocMate, accueil"><img src="logo-mark.svg" alt="" width="66" height="65"><span>Loc<b class="mate">Mate</b></span></a>
-      <button type="button" class="btn-ink" id="nav-cta">Être recontacté pour une démo</button>    </div>
+      <button type="button" class="btn-ink" id="nav-cta">Découvrir LocMate en avant-première</button>    </div>
   </header>
 
   <main>
@@ -357,12 +358,12 @@ html[data-show="home"] [data-view="home"],html[data-show="welcome"] [data-view="
         <form class="capture rise" style="--i:10" data-capture novalidate>
           <div class="field">
             <input id="email-hero" type="email" name="email" autocomplete="email" inputmode="email" placeholder="Votre e-mail professionnel" aria-label="Votre e-mail professionnel">
-            <button class="btn-red" type="submit">Être recontacté pour une démo
+            <button class="btn-red" type="submit">Découvrir LocMate en avant-première
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
           </div>
           <p class="err" role="alert"></p>
-          <p class="hint">Soyez parmi les premières agences à découvrir LocMate. Nous vous recontacterons dès que les démonstrations seront disponibles.</p>
+          <p class="hint">Inscrivez-vous pour être informé des premiers accès et des prochaines démonstrations.</p>
         </form>
         <figure class="shot rise" style="--i:12"><img src="produit-carte.jpg" alt="LocMate : la carte de vos biens à Monaco, quartier par quartier" width="2240" height="1400"></figure>
       </div>
@@ -408,16 +409,16 @@ html[data-show="home"] [data-view="home"],html[data-show="welcome"] [data-view="
         <h2 class="reveal">Made for Real Estate.<br>Built for
           <span class="mark">the field.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 12 C 70 4, 140 6, 200 9 S 275 11, 296 6"/></svg></span>
         </h2>
-        <p class="sub reveal" style="--i:2">Soyez parmi les premières agences monégasques à découvrir LocMate lors d’une démonstration personnalisée.</p>
+        <p class="sub reveal" style="--i:2">Nous voulons construire la gestion locative de demain avec celles et ceux qui la font vivre aujourd’hui. Et vous invitons à en faire partie dès le début.</p>
         <form class="capture reveal" style="--i:4" data-capture novalidate>
           <div class="field">
             <input id="email-closing" type="email" name="email" autocomplete="email" inputmode="email" placeholder="Votre e-mail professionnel" aria-label="Votre e-mail professionnel">
-            <button class="btn-red" type="submit">Être recontacté pour une démo
+            <button class="btn-red" type="submit">Découvrir LocMate en avant-première
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
           </div>
           <p class="err" role="alert"></p>
-          <p class="hint">Nous vous recontacterons dès que les démonstrations seront disponibles.</p>
+          <p class="hint">Inscrivez-vous pour être informé des premiers accès et des prochaines démonstrations.</p>
         </form>
       </div>
     </section>
@@ -556,7 +557,7 @@ html[data-show="home"] [data-view="home"],html[data-show="welcome"] [data-view="
   /* ---------- Lien avec LocMate Prospection ----------
      Chaque inscription est transmise au moteur de prospection (compteur en direct, fiche de l'agence, remerciement).
      API : adresse du moteur. En local il tourne sur le port 4600 ; à la mise en ligne, mettre ici son adresse publique. */
-  var API=(location.hostname==='localhost'||location.hostname==='127.0.0.1')?'http://localhost:4600':'';
+  var API=(location.hostname==='localhost'||location.hostname==='127.0.0.1')?'http://localhost:4600':(/^https?:$/.test(location.protocol)?'https://prospection.2-25-9-43.sslip.io':'');
   var ref='';try{ref=new URLSearchParams(location.search).get('c')||'';state.lead=sessionStorage.getItem('lm-lead')||''}catch(e){}
   var leadQueue=Promise.resolve();
   function post(data){
