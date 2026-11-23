@@ -127,6 +127,11 @@ button,input{font:inherit;color:inherit}
 .wordmark .lm img{height:100%!important;width:auto}
 .foot .wordmark .lm{height:46px}
 .q-top .wordmark .lm{height:30px}
+/* Petits formats : yeux calés au pixel près (même largeur, écart entier), sinon l'arrondi les rend inégaux */
+.wordmark .lm i{width:3px;height:7px;top:14px}.wordmark .lm i:nth-of-type(1){left:23px}.wordmark .lm i:nth-of-type(2){left:33px}
+.foot .wordmark .lm i{width:4px;height:9px;top:19px}.foot .wordmark .lm i:nth-of-type(1){left:32px}.foot .wordmark .lm i:nth-of-type(2){left:45px}
+.q-top .wordmark .lm i{width:3px;height:6px;top:12px}.q-top .wordmark .lm i:nth-of-type(1){left:21px}.q-top .wordmark .lm i:nth-of-type(2){left:30px}
+.lm-brief-head .lm i{width:3px;height:6px;top:13px}.lm-brief-head .lm i:nth-of-type(1){left:21px}.lm-brief-head .lm i:nth-of-type(2){left:30px}
 .hero-lm{position:absolute;z-index:0;pointer-events:none;right:2.8%;top:clamp(140px,14.8vw,226px);width:clamp(150px,16.2vw,250px);will-change:transform;transform:translate3d(calc(min(max(var(--sy,0),0),900) * -.05px),calc(min(max(var(--sy,0),0),900) * .34px),0) rotate(calc(min(max(var(--sy,0),0),900) * -.008deg))}
 /* En bas de page, il arrive en traversant le ciel (--p : 0 = hors écran à droite, 1 = à sa place) */
 .closing-lm{position:absolute;z-index:0;pointer-events:none;left:4.5%;top:54%;width:clamp(140px,14vw,216px);will-change:transform;transform:translate3d(calc((1 - var(--p,1)) * 72vw),calc((1 - var(--p,1)) * -130px),0) rotate(calc((1 - var(--p,1)) * 9deg))}
