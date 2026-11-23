@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réserver une démo · LocMate</title>
+<meta name="description" content="Découvrez LocMate en 30 minutes : choisissez votre créneau de démonstration avec l’équipe.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../reservation.css?v=5">
+<style>
+  :root{--ink:#0a1430;--deep:#0b3fd0}
+  html,body{margin:0;min-height:100%}
+  body{background:#2f76ee url(../ciel-jour.jpg) center top/cover no-repeat fixed;color:var(--ink);font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .page{min-height:100vh;box-sizing:border-box;padding:28px 20px 72px;display:flex;flex-direction:column;align-items:center;gap:36px}
+  header,main,.foot{width:100%;max-width:1120px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .wordmark{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:24px;letter-spacing:-.03em}
+  .wordmark img{width:34px;height:34px}
+  .wordmark i{font-style:normal;color:var(--deep)}
+  .pill{font-size:14px;font-weight:600;background:rgba(255,255,255,.78);padding:8px 14px;border-radius:999px}
+  .pill:empty{display:none}
+  .foot{display:flex;justify-content:center}
+  .foot p{margin:0;font-size:13.5px;font-weight:500;background:rgba(255,255,255,.78);padding:8px 14px;border-radius:999px;text-align:center}
+  .boot{background:#fff;border-radius:20px;padding:48px 36px;color:#47546f}
+  @media (max-width:640px){.page{padding:18px 12px 48px;gap:24px}.wordmark{font-size:21px}body{background-attachment:scroll}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <a class="wordmark" href="../"><img src="../logo-mark.svg" alt=""><span>LocMate<i>.</i></span></a>
+    <span class="pill" id="pill"></span>
+  </header>
+  <main id="booking"><div class="boot">Chargement des disponibilités…</div></main>
+  <div class="foot"><p>Les créneaux affichés tiennent compte de notre agenda en temps réel.</p></div>
+</div>
+<script src="../reservation.js?v=5"></script>
+<script>
+(function(){
+  /* Adresse de l'outil LocMate (réservations). En local, il tourne sur le port 4600. */
+  var API=(location.hostname==='localhost'||location.hostname==='127.0.0.1')?'http://localhost:4600':'https://prospection.2-25-9-43.sslip.io';
+  var q=new URLSearchParams(location.search);
+  var rdv=q.get('rdv')||'';
+  if(rdv)document.title='Votre démo · LocMate';
+  LocMateBooking.mount(document.getElementById('booking'),{
+    api:API, full:true, rdv:rdv, c:q.get('c')||'', lead:q.get('lead')||'', source:q.get('c')?'prospection':'lien',
+    onConfig:function(cfg){
+      var pill=document.getElementById('pill');
+      pill.textContent=rdv?'Gérer ma démo':cfg.phase===1?'Premières démos à partir du '+cfg.launchLabel.toLowerCase():'Prochaines disponibilités';
+    }
+  });
+})();
+</script>
+</body>
+</html>
