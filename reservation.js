@@ -153,7 +153,7 @@
         seatsHtml() +
         (S.error ? '<p class="lmb-err" role="alert">' + esc(S.error) + '</p>' : '') +
         '<div class="lmb-submit"><button type="button" data-submit class="lmb-btn-red lmb-big"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? 'Réservation…' : 'Confirmer la démo') + '</button>' +
-        '<span>Vous recevrez un e-mail de confirmation avec l’invitation calendrier.</span></div></div>';
+        '<span>Nous vous écrivons personnellement pour confirmer le rendez-vous et vous envoyer le lien de visio.</span></div></div>';
     }
 
     // Combien serez-vous ? puis les collègues (facultatif), qui reçoivent aussi l'invitation
@@ -163,13 +163,13 @@
       for (var i = 0; i < Math.min(n, 5) - 1; i++) {
         var g = S.guests[i] || {};
         rows += '<div class="lmb-guest"><input class="lmb-input" data-guest="' + i + '" data-k="name" value="' + esc(g.name || '') + '" placeholder="Prénom et nom" aria-label="Nom du collègue ' + (i + 1) + '" autocomplete="off">' +
-          '<input class="lmb-input" type="email" data-guest="' + i + '" data-k="email" value="' + esc(g.email || '') + '" placeholder="E-mail (pour l’invitation)" aria-label="E-mail du collègue ' + (i + 1) + '" autocomplete="off"></div>';
+          '<input class="lmb-input" type="email" data-guest="' + i + '" data-k="email" value="' + esc(g.email || '') + '" placeholder="E-mail" aria-label="E-mail du collègue ' + (i + 1) + '" autocomplete="off"></div>';
       }
       return '<div class="lmb-seats"><div class="lmb-label" id="lmb-seats-l">Combien serez-vous à la démo ?</div>' +
         '<div class="lmb-seg" role="group" aria-labelledby="lmb-seats-l">' + opts5.map(function (k) {
           return '<button type="button" data-seats="' + k + '" aria-pressed="' + (k === Math.min(n, 5)) + '"' + (k === Math.min(n, 5) ? ' class="on"' : '') + '>' + (k === 1 ? 'Seul(e)' : k === 5 ? '5 et +' : k) + '</button>';
         }).join('') + '</div>' +
-        (n > 1 ? '<div class="lmb-guests"><div class="lmb-label">Vos collègues <span>facultatif · ils recevront aussi l’invitation</span></div>' + rows + '</div>' : '') +
+        (n > 1 ? '<div class="lmb-guests"><div class="lmb-label">Vos collègues <span>facultatif</span></div>' + rows + '</div>' : '') +
         '</div>';
     }
 
@@ -186,9 +186,9 @@
       var b = S.booking;
       return '<div class="lmb-done"><div class="lmb-bigcheck">' + ICON.check + '</div>' +
         '<div><h2 class="lmb-display">' + (S.moving ? 'Votre démo est déplacée.' : 'Votre démo est réservée.') + '</h2>' +
-        '<p class="lmb-muted">' + (S.moving ? 'C’est noté. Un e-mail vous confirme le nouveau créneau.' : 'Merci pour votre intérêt. Un e-mail de confirmation vous est envoyé avec l’invitation calendrier.') + '</p></div>' +
+        '<p class="lmb-muted">' + (S.moving ? 'C’est noté, votre nouveau créneau est réservé.' : 'Merci pour votre intérêt. Votre créneau est réservé : nous vous écrivons personnellement pour vous envoyer le lien de visio.') + '</p></div>' +
         details(b) + addToCal(b) +
-        '<p class="lmb-muted">Un empêchement ? <a href="' + esc(b.manage) + '">Reporter ou annuler</a>, depuis ce lien ou l’e-mail de confirmation.</p>' +
+        '<p class="lmb-muted">Un empêchement ? <a href="' + esc(b.manage) + '">Reporter ou annuler</a> depuis ce lien : pensez à le garder.</p>' +
         (opts.onHome ? '<button type="button" class="lmb-btn-ink" data-home>Retour à l’accueil</button>' : '') + '</div>';
     }
     function manage() {

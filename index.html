@@ -589,7 +589,7 @@ html[data-show="home"] [data-view="home"],html[data-show="welcome"] [data-view="
         <section class="q-step q-done" data-step="later" tabindex="-1" hidden>
           <div class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 12.5l5 5L20 6.5"/></svg></div>
           <h2>C’est noté.</h2>
-          <p>Votre inscription est bien enregistrée. Vous recevrez un e-mail avec les prochaines étapes et un lien pour réserver votre démo quand vous le souhaitez.</p>
+          <p>Votre inscription est bien enregistrée. Nous revenons vers vous personnellement pour la suite. Vous pouvez réserver votre démo à tout moment depuis cette page.</p>
           <button type="button" class="btn-ink" id="q-home">Retour à l’accueil</button>
         </section>
       </div>
@@ -653,7 +653,7 @@ html[data-show="home"] [data-view="home"],html[data-show="welcome"] [data-view="
   <form method="dialog" class="close"><button class="btn-ink">Fermer</button></form>
 </div></dialog>
 
-<script src="reservation.js?v=6"></script>
+<script src="reservation.js?v=7"></script>
 <script>
 (function(){
   var root=document.documentElement, $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
@@ -664,11 +664,11 @@ html[data-show="home"] [data-view="home"],html[data-show="welcome"] [data-view="
   /* ---------- Lien avec LocMate Prospection ----------
      Chaque inscription est transmise au moteur de prospection (compteur en direct, fiche de l'agence, remerciement).
      API : adresse du moteur. En local il tourne sur le port 4600 ; à la mise en ligne, mettre ici son adresse publique. */
-  var API=(location.hostname==='localhost'||location.hostname==='127.0.0.1')?'http://localhost:4600':(/^https?:$/.test(location.protocol)?(/(^|\.)locmate\.app$/.test(location.hostname)?location.origin:'https://prospection.2-25-9-43.sslip.io'):'');
+  var API=(location.hostname==='localhost'||location.hostname==='127.0.0.1')?'http://localhost:4600':(/(^|\.)locmate\.app$/.test(location.hostname)?location.origin:(location.hostname==='2.25.9.43'?'https://prospection.2-25-9-43.sslip.io':''));
   var ref='';try{ref=new URLSearchParams(location.search).get('c')||'';state.lead=sessionStorage.getItem('lm-lead')||''}catch(e){}
   var leadQueue=Promise.resolve();
   function post(data){
-    /* Sans moteur relié (aperçu), rien n'est enregistré : le parcours reste consultable. */
+    /* Hors du site (aperçu dans un artefact, fichier ouvert en local), rien n'est enregistré : le parcours reste consultable. */
     if(!API||!window.fetch)return Promise.resolve({ok:true,preview:true});
     data.c=ref;data.id=state.lead||'';
     return fetch(API+'/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true})
