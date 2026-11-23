@@ -63,7 +63,7 @@
       var people = p.people || [];
       var slotLine = S.slot ? '<li class="lmb-chosen">' + ICON.cal + esc(slotLabel()) + '</li>' : '';
       return '<section class="lmb-aside">' +
-        '<div class="lmb-who"><div class="lmb-faces">' + people.map(function (x) { return x.photo ? '<img src="' + esc(x.photo) + '" alt="' + esc(x.name) + '">' : ''; }).join('') + '</div>' +
+        '<div class="lmb-who"><div class="lmb-faces">' + people.map(function (x) { return x.photo ? '<img src="' + esc(x.photo.replace(/^https?:\/\/[^\/]+(?=\/booking\/photo\/)/, api)) + '" alt="' + esc(x.name) + '">' : ''; }).join('') + '</div>' +
         '<div>' + people.map(function (x) { return '<b>' + esc(x.name) + '</b>' + (x.role ? ', ' + esc(x.role) : ''); }).join('<br>') + '</div></div>' +
         '<h1 class="lmb-title">' + esc(p.title) + '</h1>' +
         (p.description ? '<p class="lmb-desc">' + esc(p.description) + '</p>' : '') +

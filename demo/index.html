@@ -38,11 +38,11 @@
   <main id="booking"><div class="boot">Chargement des disponibilités…</div></main>
   <div class="foot"><p>Les créneaux affichés tiennent compte de notre agenda en temps réel.</p></div>
 </div>
-<script src="../reservation.js?v=5"></script>
+<script src="../reservation.js?v=6"></script>
 <script>
 (function(){
   /* Adresse de l'outil LocMate (réservations). En local, il tourne sur le port 4600. */
-  var API=(location.hostname==='localhost'||location.hostname==='127.0.0.1')?'http://localhost:4600':'https://prospection.2-25-9-43.sslip.io';
+  var API=(location.hostname==='localhost'||location.hostname==='127.0.0.1')?'http://localhost:4600':(/(^|\.)locmate\.app$/.test(location.hostname)?location.origin:'https://prospection.2-25-9-43.sslip.io');
   var q=new URLSearchParams(location.search);
   var rdv=q.get('rdv')||'';
   if(rdv)document.title='Votre démo · LocMate';
