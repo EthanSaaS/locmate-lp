@@ -404,6 +404,39 @@ html[data-show="home"] [data-view="home"],html[data-show="welcome"] [data-view="
 .product .lead{margin-top:12px;font-size:18px;color:var(--ink-2);max-width:56ch}
 .product .shot{margin-top:40px;box-shadow:0 0 0 1px rgba(10,20,48,.08),0 40px 90px -40px rgba(13,52,130,.45)}
 @media (max-width:860px){.shot{margin-top:44px;border-radius:12px}.hero.has-shot{padding-bottom:64px}.product{padding-bottom:84px}}
+
+/* ================= VARIANTE STARTUP ================= */
+/* 3. Titre : les mots apparaissent un par un, en sortant du flou */
+.hero h1.words{animation:none}
+.w{display:inline-block;white-space:pre}
+@media (prefers-reduced-motion:no-preference){
+  .w{animation:wordin .9s var(--ease) both;animation-delay:calc(120ms + var(--w) * 70ms)}
+  @keyframes wordin{from{opacity:0;filter:blur(12px);transform:translateY(.35em)}}
+}
+/* 4. Capture principale : inclinée en 3D, elle se redresse quand on descend */
+.hero .wrap{perspective:1600px}
+.hero .shot{transform-origin:50% 0;transform:rotateX(calc(var(--tilt,1) * 22deg)) scale(calc(1 - var(--tilt,1) * .06));will-change:transform;position:relative}
+.shot-glow{position:relative}
+.shot-glow::before{content:"";position:absolute;left:8%;right:8%;top:40px;height:70%;background:radial-gradient(closest-side,rgba(31,107,255,.55),rgba(31,107,255,0));filter:blur(40px);z-index:-1;opacity:calc(.4 + (1 - var(--tilt,1)) * .6)}
+/* reflet qui suit la souris sur les captures */
+.shot{position:relative}
+.shot::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(600px circle at var(--mx,50%) var(--my,-20%),rgba(255,255,255,.22),transparent 45%);opacity:0;transition:opacity .4s}
+.shot:hover::after{opacity:1}
+/* 5. Bouton : reflet lumineux qui balaie */
+.btn-red{position:relative;overflow:hidden;isolation:isolate}
+.btn-red::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);z-index:-1}
+@media (prefers-reduced-motion:no-preference){.btn-red::before{animation:shine 4.5s ease-in-out 2.2s infinite}}
+@keyframes shine{0%{left:-60%}22%,100%{left:130%}}
+/* 6. Titres de section : révélation par le flou */
+.reveal.pre:is(h2),.pre .tagline{filter:blur(10px)}
+h2.rv,.rv .tagline{transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1.2s var(--ease)}
+/* 7. Capture finances : grossit doucement en entrant */
+.product .shot{transform:scale(calc(.92 + var(--grow,1) * .08));transform-origin:50% 0;will-change:transform}
+.product .shot.rv{transition:opacity 1s var(--ease)}
+/* 8. Chiffres de « Cette semaine » : compteurs */
+.lm-brief li b{display:inline-block;min-width:2ch}
+@media (max-width:860px){.hero .shot{transform:rotateX(calc(var(--tilt,1) * 14deg))}}
+@media (prefers-reduced-motion:reduce){.hero .shot,.product .shot{transform:none}}
 </style>
 <link rel="stylesheet" href="reservation.css?v=5">
 </head>
@@ -422,8 +455,7 @@ html[data-show="home"] [data-view="home"],html[data-show="welcome"] [data-view="
       <div class="clouds" data-clouds="hero"></div>
       <div class="wrap">
         <p class="kicker rise" style="--i:0">Bientôt disponible en Principauté</p>
-        <h1 class="rise" style="--i:1">La gestion locative enfin pensée pour
-          <span class="mark">Monaco.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 13 C 60 5, 130 4, 190 8 S 270 12, 296 7"/></svg></span>
+        <h1 class="words" aria-label="La gestion locative enfin pensée pour Monaco."><span class="w" aria-hidden="true" style="--w:0">La </span><span class="w" aria-hidden="true" style="--w:1">gestion </span><span class="w" aria-hidden="true" style="--w:2">locative </span><span class="w" aria-hidden="true" style="--w:3">enfin </span><span class="w" aria-hidden="true" style="--w:4">pensée </span><span class="w" aria-hidden="true" style="--w:5">pour </span><span class="w" aria-hidden="true" style="--w:6"><span class="mark">Monaco.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 13 C 60 5, 130 4, 190 8 S 270 12, 296 7"/></svg></span></span>
         </h1>
 
         <ul class="checks">
@@ -445,7 +477,7 @@ html[data-show="home"] [data-view="home"],html[data-show="welcome"] [data-view="
           <p class="err" role="alert"></p>
           <p class="hint">Inscrivez-vous pour être informé des premiers accès et des prochaines démonstrations.</p>
         </form>
-        <figure class="shot rise" style="--i:12"><img src="produit-carte.jpg?v=5" alt="LocMate : la carte de vos biens à Monaco, quartier par quartier" width="2240" height="1400"></figure>
+        <div class="shot-glow rise" style="--i:12"><figure class="shot"><img src="produit-carte.jpg?v=5" alt="LocMate : la carte de vos biens à Monaco, quartier par quartier" width="2240" height="1400"></figure></div>
       </div>
     </section>
 
@@ -640,6 +672,8 @@ html[data-show="home"] [data-view="home"],html[data-show="welcome"] [data-view="
   <h2>Politique de confidentialité</h2>
   <h3>Données collectées</h3>
   <p>Votre adresse e-mail et, si vous répondez au questionnaire, vos nom, prénom, nom d’agence, outils de gestion utilisés, nombre de biens gérés et tâches qui vous prennent le plus de temps.</p>
+  <h3>Mesure d’audience</h3>
+  <p>Pour savoir combien de personnes visitent cette page et jusqu’où elles la lisent, nous comptons les visites sans cookie et sans rien enregistrer sur votre appareil. Votre adresse IP n’est pas conservée&nbsp;: elle sert seulement, mélangée à d’autres informations techniques, à ne pas compter deux fois la même personne. Si vous arrivez par le lien d’un de nos e-mails, la visite est rattachée à votre agence.</p>
   <h3>Utilisation</h3>
   <p>Vous informer de l’avancement et de la sortie de LocMate, et adapter ces informations à votre agence. Vos données ne sont ni vendues ni partagées à des tiers.</p>
   <h3>Durée de conservation</h3>
@@ -679,13 +713,32 @@ html[data-show="home"] [data-view="home"],html[data-show="welcome"] [data-view="
   function post(data){
     /* Hors du site (aperçu dans un artefact, fichier ouvert en local), rien n'est enregistré : le parcours reste consultable. */
     if(!API||!window.fetch)return Promise.resolve({ok:true,preview:true});
-    data.c=ref;data.id=state.lead||'';
+    data.c=ref;data.id=state.lead||'';data.sid=SID;
     return fetch(API+'/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true})
       .then(function(r){return r.json().then(function(j){if(!r.ok||!j||j.error)throw new Error((j&&j.error)||'save');return j})})
       .then(function(j){if(j.id){state.lead=j.id;try{sessionStorage.setItem('lm-lead',j.id)}catch(e){}}return j});
   }
   /* Les envois se suivent un par un : l'identifiant de la fiche reçu au premier sert aux suivants. */
   function sendLead(data){var p=leadQueue.then(function(){return post(data)});leadQueue=p.catch(function(){});return p}
+
+  /* ---------- Mesure d'audience, sans cookie ----------
+     Trois signaux vers l'outil de prospection : la visite, la section la plus basse atteinte, l'étape atteinte dans le questionnaire.
+     Rien n'est déposé sur l'appareil : l'identifiant de visite ne vit que le temps de la page. */
+  var SID=(Math.random().toString(36).slice(2,12)+Date.now().toString(36)).slice(0,20), seen={};
+  var utm='';try{var sp=new URLSearchParams(location.search);utm=sp.get('utm_source')||sp.get('src')||''}catch(e){}
+  function beacon(ev,v){
+    if(!API||seen[ev+v])return;seen[ev+v]=1;
+    try{
+      var d=JSON.stringify({sid:SID,ev:ev,v:v,c:ref,ref:document.referrer,utm:utm,m:window.matchMedia&&matchMedia('(pointer:coarse)').matches?1:0});
+      if(navigator.sendBeacon&&navigator.sendBeacon(API+'/api/visit',d))return;
+      if(window.fetch)fetch(API+'/api/visit',{method:'POST',body:d,keepalive:true}).catch(function(){});
+    }catch(e){}
+  }
+  beacon('view',0);
+  if('IntersectionObserver' in window){
+    var secIo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){beacon('sec',+en.target.dataset.sec);secIo.unobserve(en.target)}})},{threshold:.25});
+    ['.agency','.product','.closing'].forEach(function(sel,i){var el=document.querySelector('#home '+sel);if(el){el.dataset.sec=i+1;secIo.observe(el)}});
+  }
 
   /* ---------- Nuages (canvas, graine fixe) ---------- */
   function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -858,6 +911,7 @@ el.style.setProperty('--d',c[4]);el.style.setProperty('--t',c[6]+'s');
   function goQ(n,dir){
     var done=n==='done'||n==='book'||n==='later', cur;
     Q.step=n;
+    beacon('q',done?6:n==='email'?0:n);
     $$('.q-step',qd).forEach(function(s){
       var on=s.dataset.step===String(n);s.hidden=!on;
       if(on){cur=s;s.classList.remove('in-next','in-back');void s.offsetWidth;s.classList.add(dir<0?'in-back':'in-next')}
@@ -997,6 +1051,28 @@ el.style.setProperty('--d',c[4]);el.style.setProperty('--t',c[6]+'s');
   function blink(){draw(.12);setTimeout(function(){draw(1)},170)}
   img.onload=function(){draw(1);setInterval(function(){blink();if(Math.random()<.3)setTimeout(blink,420)},4600)};
   img.src='locmate-nuage.webp';
+})();
+</script>
+
+<script>
+/* Variante startup : inclinaison de la capture, compteurs, reflet souris */
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hs=document.querySelector('.hero .shot'), ps=document.querySelector('.product .shot');
+  function tick(){
+    var vh=innerHeight;
+    if(hs){var r=hs.getBoundingClientRect();var t=Math.min(1,Math.max(0,(r.top-vh*.18)/(vh*.62)));hs.style.setProperty('--tilt',reduce?0:t.toFixed(3))}
+    if(ps){var r2=ps.getBoundingClientRect();var g=Math.min(1,Math.max(0,(vh-r2.top)/(vh*.8)));ps.style.setProperty('--grow',reduce?1:g.toFixed(3))}
+  }
+  addEventListener('scroll',function(){requestAnimationFrame(tick)},{passive:true});addEventListener('resize',tick);tick();
+  document.querySelectorAll('.shot').forEach(function(s){s.addEventListener('pointermove',function(e){var b=s.getBoundingClientRect();s.style.setProperty('--mx',(e.clientX-b.left)+'px');s.style.setProperty('--my',(e.clientY-b.top)+'px')})});
+  var nums=document.querySelectorAll('.lm-brief li b');
+  if(!reduce&&'IntersectionObserver' in window){
+    nums.forEach(function(b){b.dataset.n=b.textContent;b.textContent='0'});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var b=e.target,n=+b.dataset.n,t0=performance.now();
+      (function step(t){var p=Math.min(1,(t-t0)/1400),k=1-Math.pow(1-p,3);b.textContent=Math.round(n*k);if(p<1)requestAnimationFrame(step)})(t0)})},{threshold:.6});
+    nums.forEach(function(b){io.observe(b)});
+  }
 })();
 </script>
 </body>
