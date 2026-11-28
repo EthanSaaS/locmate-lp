@@ -589,7 +589,7 @@ h2.rv,.rv .tagline{transition:opacity 1s var(--ease),transform 1s var(--ease),fi
           <h2>Quels outils utilisez-vous pour votre gestion locative&nbsp;?</h2>
           <p class="q-sub">Plusieurs réponses possibles.</p>
           <div class="q-cards two">
-            <label class="q-card"><input id="q-tool-0" type="checkbox" name="q-tool" value="LockImmo"><span>LockImmo</span></label><label class="q-card"><input id="q-tool-1" type="checkbox" name="q-tool" value="Enova"><span>Enova</span></label><label class="q-card"><input id="q-tool-2" type="checkbox" name="q-tool" value="Excel"><span>Excel</span></label><label class="q-card"><input id="q-tool-3" type="checkbox" name="q-tool" value="Un outil développé en interne"><span>Un outil développé en interne</span></label><label class="q-card"><input id="q-tool-4" type="checkbox" name="q-tool" value="Autre logiciel"><span>Autre logiciel</span></label><label class="q-card"><input id="q-tool-5" type="checkbox" name="q-tool" value="Aucun logiciel dédié"><span>Aucun logiciel dédié</span></label>
+            <label class="q-card"><input id="q-tool-0" type="checkbox" name="q-tool" value="LockImmo"><span>LockImmo</span></label><label class="q-card"><input id="q-tool-1" type="checkbox" name="q-tool" value="Enova"><span>Enova</span></label><label class="q-card"><input id="q-tool-6" type="checkbox" name="q-tool" value="ICS"><span>ICS</span></label><label class="q-card"><input id="q-tool-2" type="checkbox" name="q-tool" value="Excel"><span>Excel</span></label><label class="q-card"><input id="q-tool-3" type="checkbox" name="q-tool" value="Un outil développé en interne"><span>Un outil développé en interne</span></label><label class="q-card"><input id="q-tool-4" type="checkbox" name="q-tool" value="Autre logiciel"><span>Autre logiciel</span></label><label class="q-card"><input id="q-tool-5" type="checkbox" name="q-tool" value="Aucun logiciel dédié"><span>Aucun logiciel dédié</span></label>
           </div>
           <div class="q-other" id="q-other-wrap" hidden><input class="q-input" id="q-other" type="text" name="other" placeholder="Précisez le nom du logiciel" aria-label="Précisez le nom du logiciel" enterkeyhint="next"></div>
         </section>
@@ -609,7 +609,7 @@ h2.rv,.rv .tagline{transition:opacity 1s var(--ease),transform 1s var(--ease),fi
           </div>
         </section>
         <section class="q-step" data-step="5" tabindex="-1" hidden>
-          <h2>Aujourd’hui, quelles sont les tâches qui vous prennent le plus de temps&nbsp;?</h2>
+          <h2>Quelles tâches de votre gestion locative voulez-vous que LocMate prenne en charge&nbsp;?</h2>
           <p class="q-sub">Plusieurs réponses possibles.</p>
           <div class="q-cards two">
             <label class="q-card"><input id="q-task-0" type="checkbox" name="q-task" value="Comptabilité locative"><span>Comptabilité locative</span></label><label class="q-card"><input id="q-task-1" type="checkbox" name="q-task" value="Indexations de loyer"><span>Indexations de loyer</span></label><label class="q-card"><input id="q-task-2" type="checkbox" name="q-task" value="Avis d’échéance et quittances"><span>Avis d’échéance et quittances</span></label><label class="q-card"><input id="q-task-3" type="checkbox" name="q-task" value="Appels de fonds et charges"><span>Appels de fonds et charges</span></label><label class="q-card"><input id="q-task-4" type="checkbox" name="q-task" value="Suivi des impayés et relances"><span>Suivi des impayés et relances</span></label><label class="q-card"><input id="q-task-5" type="checkbox" name="q-task" value="Reversements propriétaires"><span>Reversements propriétaires</span></label><label class="q-card"><input id="q-task-6" type="checkbox" name="q-task" value="Rédaction des baux"><span>Rédaction des baux</span></label><label class="q-card"><input id="q-task-7" type="checkbox" name="q-task" value="Autre"><span>Autre</span></label>
@@ -879,7 +879,7 @@ el.style.setProperty('--d',c[4]);el.style.setProperty('--t',c[6]+'s');
 
   /* ---------- Parcours de qualification ---------- */
   var qd=$('#qual'), qform=$('#q-form'), qnext=$('#q-next'), qlabel=$('#q-next-label'), qback=$('#q-back'), qerr=$('#q-error'), busy=false, Q;
-  var TASK_OTHER='Autre', OTHER='Autre logiciel', NONE='Aucun logiciel dédié', DEDICATED=['LockImmo','Enova','Un outil développé en interne',OTHER];
+  var TASK_OTHER='Autre', OTHER='Autre logiciel', NONE='Aucun logiciel dédié', DEDICATED=['LockImmo','Enova','ICS','Un outil développé en interne',OTHER];
   function resetQ(){
     Q={step:1,tasks:[],taskOther:'',agency:'',tools:[],other:'',size:'',first:'',last:'',done:false};
     if(qform)qform.reset();
