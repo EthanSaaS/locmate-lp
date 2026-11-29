@@ -11,8 +11,8 @@
 <meta name="theme-color" content="#2f76ee">
 <!-- Google Search Console : preuve de propriété du site, à ne pas supprimer -->
 <meta name="google-site-verification" content="F2u2gIRbxkdlINiytbMlWn02SmhlQ9FuAyIjVoZnoGc">
-<link rel="icon" type="image/png" href="favicon.png?v=4">
-<link rel="apple-touch-icon" href="favicon.png?v=4">
+<link rel="icon" type="image/png" href="favicon.png?v=5">
+<link rel="apple-touch-icon" href="favicon.png?v=5">
 <!-- Aperçu lors d'un partage (LinkedIn, WhatsApp, e-mail, iMessage…) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LocMate">
@@ -1032,25 +1032,16 @@ el.style.setProperty('--d',c[4]);el.style.setProperty('--t',c[6]+'s');
 })();
 </script>
 <script>
-/* Favicon : le nuage LocMate cligne des yeux de temps en temps (image fixe si le navigateur ne suit pas) */
+/* Favicon : l'icône LocMate cligne des yeux de temps en temps (deux images : yeux ouverts, yeux fermés) */
 (function(){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  var link=document.querySelector('link[rel="icon"]'), img=new Image(), cv=document.createElement('canvas'), S=64;
-  if(!link||!cv.getContext)return;
-  cv.width=cv.height=S;var ctx=cv.getContext('2d'), w=S-2, h=w*561/974, x=1, y=(S-h)/2;
-  function draw(open){
-    ctx.clearRect(0,0,S,S);
-    ctx.shadowColor='rgba(26,86,200,.6)';ctx.shadowBlur=2.5;ctx.shadowOffsetY=1;ctx.drawImage(img,x,y,w,h);
-    ctx.shadowColor='transparent';ctx.fillStyle='#0b2f81';
-    [.395,.563].forEach(function(l){
-      var ew=w*.0545, eh=h*.2*open, ex=x+w*l, ey=y+h*.415+(h*.2-eh)*.58;
-      ctx.beginPath();if(ctx.roundRect)ctx.roundRect(ex,ey,ew,eh,Math.min(ew,eh)/2);else ctx.rect(ex,ey,ew,eh);ctx.fill();
-    });
-    try{link.href=cv.toDataURL('image/png')}catch(e){}
-  }
-  function blink(){draw(.12);setTimeout(function(){draw(1)},170)}
-  img.onload=function(){draw(1);setInterval(function(){blink();if(Math.random()<.3)setTimeout(blink,420)},4600)};
-  img.src='locmate-nuage.webp';
+  var link=document.querySelector('link[rel="icon"]');if(!link)return;
+  var open='favicon.png?v=5', shut='favicon-clin.png?v=1', pre=new Image();
+  pre.onload=function(){
+    function blink(){link.href=shut;setTimeout(function(){link.href=open},170)}
+    setInterval(function(){blink();if(Math.random()<.3)setTimeout(blink,420)},4600);
+  };
+  pre.src=shut;
 })();
 </script>
 
