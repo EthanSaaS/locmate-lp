@@ -236,6 +236,9 @@ footer{background:#fff;border-top:3px solid var(--ink)}
 .foot-links{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:flex-end;font-size:14.5px;font-weight:500}
 .foot-links button{background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;transition:text-decoration-color .2s}
 .foot-links button:hover{text-decoration-color:var(--ink)}
+.foot-social{display:inline-flex;width:36px;height:36px;margin:-6px -7px 0 0;align-items:center;justify-content:center;border-radius:9px;color:var(--ink);transition:background .2s,color .2s}
+.foot-social:hover{background:#f1f4fa;color:#0a66c2}
+.foot-social svg{width:22px;height:22px;fill:currentColor}
 .legal{border-top:1px solid var(--line);padding:22px 0 34px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-size:13px;color:var(--ink-2)}
 .legal p{max-width:70ch}
 
@@ -454,8 +457,7 @@ h2.rv,.rv .tagline{transition:opacity 1s var(--ease),transform 1s var(--ease),fi
     <section class="sky hero has-shot" id="top">
       <div class="clouds" data-clouds="hero"></div>
       <div class="wrap">
-        <p class="kicker rise" style="--i:0">Bientôt disponible en Principauté</p>
-        <h1 class="words" aria-label="La gestion locative enfin pensée pour Monaco."><span class="w" aria-hidden="true" style="--w:0">La </span><span class="w" aria-hidden="true" style="--w:1">gestion </span><span class="w" aria-hidden="true" style="--w:2">locative </span><span class="w" aria-hidden="true" style="--w:3">enfin </span><span class="w" aria-hidden="true" style="--w:4">pensée </span><span class="w" aria-hidden="true" style="--w:5">pour </span><span class="w" aria-hidden="true" style="--w:6"><span class="mark">Monaco.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 13 C 60 5, 130 4, 190 8 S 270 12, 296 7"/></svg></span></span>
+        <h1 class="words" aria-label="La gestion locative enfin simple pour Monaco."><span class="w" aria-hidden="true" style="--w:0">La </span><span class="w" aria-hidden="true" style="--w:1">gestion </span><span class="w" aria-hidden="true" style="--w:2">locative </span><span class="w" aria-hidden="true" style="--w:3">enfin </span><span class="w" aria-hidden="true" style="--w:4">simple </span><span class="w" aria-hidden="true" style="--w:5">pour </span><span class="w" aria-hidden="true" style="--w:6"><span class="mark">Monaco.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 13 C 60 5, 130 4, 190 8 S 270 12, 296 7"/></svg></span></span>
         </h1>
 
         <ul class="checks">
@@ -555,6 +557,7 @@ h2.rv,.rv .tagline{transition:opacity 1s var(--ease),transform 1s var(--ease),fi
             <button type="button" data-dialog="dlg-unsub">Se désinscrire</button>
             <button type="button" data-dialog="dlg-contact">Contact</button>
           </div>
+          <a class="foot-social" href="https://www.linkedin.com/in/ethan-mekies-841237220/" target="_blank" rel="noopener" aria-label="LocMate sur LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
         </div>
       </div>
       <div class="legal">
